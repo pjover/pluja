@@ -104,16 +104,29 @@ def get_monthly_summary(year, month, local_file=None):
             return float(match.group(0)) if match else val
         for col in ['Temperatura minima', 'Temperatura màxima', 'Temperatura mitjana', 'Velocitat vent', 'Velocitat ràfegues', 'Pluja']:
             df[col] = df[col].apply(remove_units)
-        # Add 'Any' (year) and 'Mes' (month) columns at the start
+        # Add 'Any' (year) and 'Mes' (month) columns at the start before renaming
         df.insert(0, 'Mes', month)
         df.insert(0, 'Any', year)
+        # Rename columns to final required names
+        df.columns = [
+            'Any',
+            'Mes',
+            'Dia',
+            'Temperatura minima (°C)',
+            'Temperatura màxima (°C)',
+            'Temperatura mitjana (°C)',
+            'Velocitat vent (km/h)',
+            'Velocitat ràfegues (km/h)',
+            'Sector vent',
+            'Pluja (mm)'
+        ]
         # Output file
         out_filename = "pluja_estellencs.csv"
         # If file exists, append without duplicating year/month
         if os.path.exists(out_filename):
             existing = pd.read_csv(out_filename)
             # Remove any existing rows for this year/month
-            existing = existing[~((existing['Any'] == year) & (existing['Mes'] == month))]
+            existing = existing[~((existing['Any'] == df['Any'][0]) & (existing['Mes'] == df['Mes'][0]))]
             combined = pd.concat([existing, df], ignore_index=True)
             combined.to_csv(out_filename, index=False)
         else:
