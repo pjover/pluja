@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/.venv/markdown.py">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/.venv/markdown.py" />
+              <option name="originalContent" value="import pandas as pd&#10;import argparse&#10;import os&#10;&#10;def main():&#10;    parser = argparse.ArgumentParser(description=&quot;Generate quadern.md for rainy days in a given month and year.&quot;)&#10;    parser.add_argument('year', type=int, help='Year (e.g. 2025)')&#10;    parser.add_argument('month', type=int, help='Month (1-12)')&#10;    args = parser.parse_args()&#10;&#10;    csv_file = &quot;pluja_estellencs.csv&quot;&#10;    if not os.path.exists(csv_file):&#10;        print(f&quot;CSV file '{csv_file}' not found.&quot;)&#10;        return&#10;    df = pd.read_csv(csv_file)&#10;    # Filter for the requested year and month&#10;    df = df[(df['Any'] == args.year) &amp; (df['Mes'] == args.month)]&#10;    # Only keep days with rain &gt; 0&#10;    df = df[df['Pluja (mm)'] &gt; 0]&#10;    # Sort by day descending (newest first)&#10;    df = df.sort_values(by='Dia', ascending=False)&#10;    # Write markdown entries&#10;    with open(&quot;quadern.md&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:&#10;        for _, row in df.iterrows():&#10;            # Format date as YYMMDD&#10;            date_str = f&quot;{str(row['Any'])[2:]}{str(row['Mes']).zfill(2)}{str(row['Dia']).zfill(2)}&quot;&#10;            f.write(f&quot;# {date_str} Pluja\n\n- Pluja (mm): {row['Pluja (mm)']}\n\n\n&quot;)&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    main()&#10;&#10;" />
+              <option name="updatedContent" value="import pandas as pd&#10;import argparse&#10;import os&#10;&#10;def main():&#10;    parser = argparse.ArgumentParser(description=&quot;Generate quadern.md for rainy days in a given month and year.&quot;)&#10;    parser.add_argument('year', type=int, help='Year (e.g. 2025)')&#10;    parser.add_argument('month', type=int, help='Month (1-12)')&#10;    args = parser.parse_args()&#10;&#10;    # Use absolute path for CSV file&#10;    csv_file = os.path.join(os.path.dirname(__file__), '..', 'pluja_estellencs.csv')&#10;    csv_file = os.path.abspath(csv_file)&#10;    if not os.path.exists(csv_file):&#10;        print(f&quot;CSV file '{csv_file}' not found.&quot;)&#10;        return&#10;    df = pd.read_csv(csv_file)&#10;    # Filter for the requested year and month&#10;    df = df[(df['Any'] == args.year) &amp; (df['Mes'] == args.month)]&#10;    # Only keep days with rain &gt; 0&#10;    df = df[df['Pluja (mm)'] &gt; 0]&#10;    # Sort by day descending (newest first)&#10;    df = df.sort_values(by='Dia', ascending=False)&#10;    # Write markdown entries&#10;    quadern_path = os.path.join(os.path.dirname(__file__), '..', 'quadern.md')&#10;    quadern_path = os.path.abspath(quadern_path)&#10;    with open(quadern_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:&#10;        for _, row in df.iterrows():&#10;            # Format date as YYMMDD&#10;            date_str = f&quot;{str(row['Any'])[2:]}{str(row['Mes']).zfill(2)}{str(row['Dia']).zfill(2)}&quot;&#10;            f.write(f&quot;# {date_str} Pluja\n\n- Pluja (mm): {row['Pluja (mm)']}\n\n\n&quot;)&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    main()" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
