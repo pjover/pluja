@@ -1,4 +1,4 @@
 Any,Mes,Dia,Temperatura minima,Temperatura màxima,Temperatura mitjana,Velocitat vent,Velocitat ràfegues,Sector vent,Pluja
-2025,9,28,20.4 °C,27.2 °C,24.4 °C,2.0 km/h,19.3 km/h,SSE,0.0 mm
-2025,9,29,21.3 °C,27.1 °C,23.3 °C,4.9 km/h,27.4 km/h,ESE,0.0 mm
-2025,9,30,16.7 °C,24.2 °C,20.8 °C,4.1 km/h,30.6 km/h,ESE,2.5 mm
+2025,9,28,20.4,27.2,24.4,2.0,19.3,SSE,0.0
+2025,9,29,21.3,27.1,23.3,4.9,27.4,ESE,0.0
+2025,9,30,16.7,24.2,20.8,4.1,30.6,ESE,2.5
