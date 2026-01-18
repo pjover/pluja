@@ -45,12 +45,7 @@ def get_monthly_summary(year, month, local_file=None):
         if not summary_table:
             print(f"No summary table found for {month}/{year} at {url}")
             return
-        # Print the raw HTML of the summary table for inspection
-        print('DEBUG: Raw summary table HTML:')
-        print(str(summary_table))
         df = pd.read_html(io.StringIO(str(summary_table)), decimal=',', thousands='.')[0]
-        print('DEBUG: DataFrame immediately after reading from HTML:')
-        print(df)
         # Skip the first two header rows
         df = df.iloc[2:].reset_index(drop=True)
         # Rename columns to match required headers
@@ -82,17 +77,11 @@ def get_monthly_summary(year, month, local_file=None):
             'Sector vent',
             'Pluja'
         ]
-        # Print the values of the data columns for all rows after cleaning (before filtering)
-        print('DEBUG: Data columns for all rows after cleaning (before filtering):')
-        for idx, row in df.iterrows():
-            print(f"Row {idx} Dia {row['Dia']}: {[row[col] for col in data_columns]}")
         # Keep rows where at least one data column (excluding 'Dia') contains a digit (real data)
         mask = df.apply(lambda row: any(re.search(r'\d', str(row[col])) for col in data_columns), axis=1)
         df = df[mask].reset_index(drop=True)
         # Only keep rows where 'Dia' is a two-digit number
         df = df[df['Dia'].astype(str).str.match(r'\d{2}')]
-        print('DEBUG: DataFrame shape after filtering:', df.shape)
-        print(df)
         if df.empty:
             print(f"No real data found for {year}/{month} at {url}. CSV not updated.")
             return
@@ -132,8 +121,6 @@ def get_monthly_summary(year, month, local_file=None):
         else:
             df.to_csv(out_filename, index=False)
         print(f"Successfully exported summary table to: {out_filename}")
-        print(df.head())
-        print('DEBUG: DataFrame after removing units:')
         print(df)
         return
     except Exception as e:
